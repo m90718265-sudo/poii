@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+
+<style>
+    body {
+        background: #0f172a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+        background: #020617;
+        padding: 20px;
+        border-radius: 15px;
+        width: 280px;
+        box-shadow: 0 0 25px black;
+        text-align: center;
+    }
+
+    #display {
+        width: 100%;
+        height: 60px;
+        font-size: 30px;
+        font-weight: bold;
+        text-align: right;
+        margin-bottom: 15px;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    button {
+        height: 55px;
+        font-size: 22px;
+        font-weight: bold; /* عددها پررنگ */
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #1e293b;
+        color: white;
+    }
+
+    button:hover {
+        background: #334155;
+    }
+
+    .operator {
+        background: #2563eb;
+    }
+
+    .operator:hover {
+        background: #1d4ed8;
+    }
+
+    .equal {
+        background: #22c55e;
+        grid-column: span 2;
+    }
+
+    .equal:hover {
+        background: #16a34a;
+    }
+
+    .clear {
+        background: #ef4444;
+    }
+
+    .clear:hover {
+        background: #dc2626;
+    }
+
+    .footer {
+        margin-top: 12px;
+        font-size: 12px;
+        color: #94a3b8;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" disabled>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearAll()">C</button>
+        <button onclick="inputOperator('/')">÷</button>
+        <button onclick="inputOperator('*')">×</button>
+        <button onclick="inputOperator('-')">−</button>
+
+        <button onclick="inputNumber('7')">7</button>
+        <button onclick="inputNumber('8')">8</button>
+        <button onclick="inputNumber('9')">9</button>
+        <button class="operator" onclick="inputOperator('+')">+</button>
+
+        <button onclick="inputNumber('4')">4</button>
+        <button onclick="inputNumber('5')">5</button>
+        <button onclick="inputNumber('6')">6</button>
+
+        <button onclick="inputNumber('1')">1</button>
+        <button onclick="inputNumber('2')">2</button>
+        <button onclick="inputNumber('3')">3</button>
+
+        <button onclick="inputNumber('0')">0</button>
+        <button onclick="inputDot()">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+
+    <div class="footer">
+        Created by AmirAli Kiani
+    </div>
+</div>
+
+<script>
+    let firstNumber = "";
+    let secondNumber = "";
+    let operator = "";
+    let isSecond = false;
+
+    function inputNumber(num) {
+        if (!isSecond) {
+            firstNumber += num;
+        } else {
+            secondNumber += num;
+        }
+        updateDisplay();
+    }
+
+    function inputDot() {
+        if (!isSecond && !firstNumber.includes(".")) {
+            firstNumber += ".";
+        } else if (isSecond && !secondNumber.includes(".")) {
+            secondNumber += ".";
+        }
+        updateDisplay();
+    }
+
+    function inputOperator(op) {
+        if (firstNumber === "") return;
+        operator = op;
+        isSecond = true;
+        updateDisplay();
+    }
+
+    function updateDisplay() {
+        document.getElementById("display").value =
+            firstNumber + " " + operator + " " + secondNumber;
+    }
+
+    function clearAll() {
+        firstNumber = "";
+        secondNumber = "";
+        operator = "";
+        isSecond = false;
+        updateDisplay();
+    }
+
+    function calculate() {
+        let a = parseFloat(firstNumber);
+        let b = parseFloat(secondNumber);
+        let result = 0;
+
+        if (operator === "+") result = a + b;
+        if (operator === "-") result = a - b;
+        if (operator === "*") result = a * b;
+        if (operator === "/") {
+            if (b === 0) {
+                alert("Cannot divide by zero");
+                clearAll();
+                return;
+            }
+            result = a / b;
+        }
+
+        firstNumber = result.toString();
+        secondNumber = "";
+        operator = "";
+        isSecond = false;
+        updateDisplay();
+    }
+</script>
+
+</body>
+</html>
